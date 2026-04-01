@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karan Mehta – Backend Developer | Financial Freedom</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  :root{--blue:#1a4bbd;--blue-dark:#0f2d7a;--blue-mid:#2563eb;--blue-light:#3b82f6;--blue-pale:#eff6ff;--white:#ffffff;--off-white:#f8faff;--text:#0f172a;--muted:#64748b;--border:#dbeafe;--shadow:0 4px 24px rgba(26,75,189,0.12)}
+  body{font-family:'DM Sans',sans-serif;background:var(--off-white);color:var(--text);overflow-x:hidden}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 40px;height:68px;display:flex;align-items:center;justify-content:space-between}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .logo-text{font-family:'Playfair Display',serif;font-size:20px;font-weight:800;color:var(--blue-dark)}
+  .logo-text span{color:var(--blue-mid)}
+  .nav-cta{display:flex;gap:12px}
+  .btn-ghost{background:none;border:1.5px solid var(--blue);color:var(--blue);padding:9px 20px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;text-decoration:none}
+  .btn-ghost:hover{background:var(--blue);color:#fff}
+  .btn-primary{background:var(--blue);border:none;color:#fff;padding:10px 22px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;text-decoration:none}
+  .btn-primary:hover{background:var(--blue-dark)}
+  .profile-hero{background:linear-gradient(135deg,#134e4a,#0f766e);padding:120px 40px 60px;text-align:center;position:relative;overflow:hidden}
+  .profile-hero::before{content:'';position:absolute;top:-40%;right:-10%;width:500px;height:500px;background:radial-gradient(circle,rgba(255,255,255,0.07),transparent 70%);border-radius:50%}
+  .avatar-large{width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,0.15);border:4px solid rgba(255,255,255,0.4);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:40px;font-weight:900;color:#fff;margin:0 auto 20px;position:relative;z-index:1;backdrop-filter:blur(10px)}
+  .profile-hero h1{font-family:'Playfair Display',serif;font-size:36px;font-weight:900;color:#fff;margin-bottom:6px;position:relative;z-index:1}
+  .profile-hero .title{color:rgba(255,255,255,0.8);font-size:16px;margin-bottom:20px;position:relative;z-index:1}
+  .hero-badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+  .hero-badge{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;padding:5px 14px;border-radius:100px;font-size:13px;backdrop-filter:blur(10px)}
+  .hero-badge.teal{background:rgba(45,212,191,0.2);border-color:rgba(45,212,191,0.4);color:#5eead4}
+  .main{max-width:1100px;margin:0 auto;padding:40px 40px 80px;display:grid;grid-template-columns:1fr 320px;gap:28px}
+  .card{background:var(--white);border:2px solid var(--border);border-radius:16px;padding:28px;margin-bottom:20px}
+  .card h2{font-family:'Playfair Display',serif;font-size:20px;font-weight:800;color:var(--blue-dark);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+  .about-text{color:var(--muted);line-height:1.8;font-size:15px}
+  .skills-wrap{display:flex;flex-wrap:wrap;gap:8px}
+  .skill-chip{background:var(--blue-pale);color:var(--blue);border:1px solid var(--border);padding:6px 14px;border-radius:100px;font-size:13px;font-weight:500}
+  .portfolio-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .portfolio-item{border-radius:12px;overflow:hidden;border:2px solid var(--border);cursor:pointer;transition:all .2s}
+  .portfolio-item:hover{border-color:var(--blue-mid);transform:translateY(-2px);box-shadow:var(--shadow)}
+  .portfolio-thumb{height:140px;display:flex;align-items:center;justify-content:center;font-size:40px}
+  .portfolio-info{padding:12px;background:var(--off-white)}
+  .portfolio-info h4{font-size:13px;font-weight:700;color:var(--blue-dark);margin-bottom:2px}
+  .portfolio-info p{font-size:12px;color:var(--muted)}
+  .reviews-list{display:flex;flex-direction:column;gap:16px}
+  .review{padding:16px;background:var(--off-white);border-radius:12px;border:1px solid var(--border)}
+  .review-header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .review-avatar{width:36px;height:36px;border-radius:50%;background:var(--blue-pale);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .review-name{font-weight:600;font-size:14px;color:var(--blue-dark)}
+  .review-stars{color:#f59e0b;font-size:13px}
+  .review-text{font-size:14px;color:var(--muted);line-height:1.6}
+  .sidebar-card{background:var(--white);border:2px solid var(--border);border-radius:16px;padding:24px;margin-bottom:20px}
+  .sidebar-card h3{font-family:'Playfair Display',serif;font-size:17px;font-weight:800;color:var(--blue-dark);margin-bottom:16px}
+  .price-display{text-align:center;padding:20px 0;border-bottom:1px solid var(--border);margin-bottom:16px}
+  .price-display .amount{font-family:'Playfair Display',serif;font-size:42px;font-weight:900;color:var(--blue-dark)}
+  .price-display .per{color:var(--muted);font-size:14px}
+  .hire-btn{width:100%;background:var(--blue);color:#fff;border:none;padding:14px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;margin-bottom:10px}
+  .hire-btn:hover{background:var(--blue-dark);transform:translateY(-1px)}
+  .msg-btn{width:100%;background:none;color:var(--blue);border:1.5px solid var(--blue);padding:13px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:all .2s}
+  .msg-btn:hover{background:var(--blue-pale)}
+  .stat-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+  .stat-row:last-child{border-bottom:none}
+  .stat-row .label{font-size:13px;color:var(--muted)}
+  .stat-row .value{font-size:14px;font-weight:600;color:var(--blue-dark)}
+  .rating-big{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+  .rating-big .num{font-family:'Playfair Display',serif;font-size:48px;font-weight:900;color:var(--blue-dark)}
+  .rating-big .stars{color:#f59e0b;font-size:20px}
+  .rating-big .count{color:var(--muted);font-size:13px}
+  @media(max-width:768px){.main{grid-template-columns:1fr}.portfolio-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="logo">
+    <svg width="38" height="38" viewBox="0 0 100 100" fill="none"><rect width="100" height="100" rx="20" fill="#1a4bbd"/><text x="12" y="62" font-family="serif" font-size="52" font-weight="900" fill="white">FF</text><path d="M20 75 Q50 55 80 30" stroke="#93c5fd" stroke-width="5" fill="none" stroke-linecap="round"/><polygon points="80,18 90,35 72,30" fill="#93c5fd"/></svg>
+    <span class="logo-text">Financial <span>Freedom</span></span>
+  </a>
+  <div class="nav-cta">
+    <a href="../signin.html" class="btn-ghost">Sign In</a>
+    <a href="../signin.html" class="btn-primary">Get Started</a>
+  </div>
+</nav>
+<div class="profile-hero">
+  <div class="avatar-large">KM</div>
+  <h1>Karan Mehta</h1>
+  <p class="title">Backend Developer</p>
+  <div class="hero-badges">
+    <span class="hero-badge teal">⚡ Fast Delivery</span>
+    <span class="hero-badge">🏆 Top Rated</span>
+    <span class="hero-badge">133 Reviews</span>
+    <span class="hero-badge">6 yrs Experience</span>
+  </div>
+</div>
+<div class="main">
+  <div class="left-col">
+    <div class="card">
+      <h2>About Me</h2>
+      <p class="about-text">I'm a Backend Developer with 6 years of experience building robust, scalable server-side systems. I specialise in Node.js, PostgreSQL, and AWS cloud infrastructure, and have built backends handling millions of requests per day.<br><br>I focus on clean architecture, performance, and security. Whether it's a REST API, microservices architecture, or database design — I build systems that scale and last.</p>
+    </div>
+    <div class="card">
+      <h2>Skills & Tools</h2>
+      <div class="skills-wrap">
+        <span class="skill-chip">Node.js</span><span class="skill-chip">PostgreSQL</span><span class="skill-chip">AWS</span><span class="skill-chip">Docker</span><span class="skill-chip">Redis</span><span class="skill-chip">Microservices</span><span class="skill-chip">REST APIs</span><span class="skill-chip">CI/CD</span><span class="skill-chip">Terraform</span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Portfolio</h2>
+      <div class="portfolio-grid">
+        <div class="portfolio-item"><div class="portfolio-thumb" style="background:linear-gradient(135deg,#ecfdf5,#d1fae5)">⚙️</div><div class="portfolio-info"><h4>Payment Gateway API</h4><p>Node.js / AWS</p></div></div>
+        <div class="portfolio-item"><div class="portfolio-thumb" style="background:linear-gradient(135deg,#eff6ff,#dbeafe)">🗄</div><div class="portfolio-info"><h4>Database Architecture</h4><p>PostgreSQL / Redis</p></div></div>
+        <div class="portfolio-item"><div class="portfolio-thumb" style="background:linear-gradient(135deg,#fef3c7,#fde68a)">☁️</div><div class="portfolio-info"><h4>Cloud Migration</h4><p>AWS / Terraform</p></div></div>
+        <div class="portfolio-item"><div class="portfolio-thumb" style="background:linear-gradient(135deg,#fdf4ff,#ede9fe)">🔒</div><div class="portfolio-info"><h4>Auth & Security</h4><p>JWT / OAuth2</p></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Client Reviews</h2>
+      <div class="rating-big"><span class="num">4.9</span><div><div class="stars">★★★★★</div><div class="count">133 reviews</div></div></div>
+      <div class="reviews-list">
+        <div class="review"><div class="review-header"><div class="review-avatar">AV</div><div><div class="review-name">Aditya V.</div><div class="review-stars">★★★★★</div></div></div><p class="review-text">Karan built a rock-solid backend for our marketplace. Zero downtime since launch, excellent code quality, and great to work with.</p></div>
+        <div class="review"><div class="review-header"><div class="review-avatar">NK</div><div><div class="review-name">Nisha K.</div><div class="review-stars">★★★★★</div></div></div><p class="review-text">Migrated our entire infrastructure to AWS seamlessly. Karan knows his stuff inside out. Highly recommended for any backend work.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="right-col">
+    <div class="sidebar-card">
+      <h3>Hire Karan</h3>
+      <div class="price-display"><div class="amount">₹7,800</div><div class="per">per hour</div></div>
+      <button class="hire-btn" onclick="alert('Feature coming soon!')">Hire Now</button>
+      <button class="msg-btn" onclick="alert('Messaging coming soon!')">💬 Send Message</button>
+    </div>
+    <div class="sidebar-card">
+      <h3>Stats</h3>
+      <div class="stat-row"><span class="label">Response Time</span><span class="value">~1 hour</span></div>
+      <div class="stat-row"><span class="label">Orders Completed</span><span class="value">189</span></div>
+      <div class="stat-row"><span class="label">On-Time Delivery</span><span class="value">98%</span></div>
+      <div class="stat-row"><span class="label">Member Since</span><span class="value">Sep 2019</span></div>
+      <div class="stat-row"><span class="label">Location</span><span class="value">Hyderabad, IN</span></div>
+    </div>
+    <div class="sidebar-card">
+      <h3>Languages</h3>
+      <div class="stat-row"><span class="label">English</span><span class="value">Fluent</span></div>
+      <div class="stat-row"><span class="label">Hindi</span><span class="value">Native</span></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

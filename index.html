@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Financial Freedom – World-Class Freelance Talent</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --blue:#1a4bbd;--blue-dark:#0f2d7a;--blue-mid:#2563eb;--blue-light:#3b82f6;
+    --blue-pale:#eff6ff;--white:#ffffff;--off-white:#f8faff;
+    --text:#0f172a;--muted:#64748b;--border:#dbeafe;
+    --shadow:0 4px 24px rgba(26,75,189,0.12);
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--text);overflow-x:hidden}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 40px;height:68px;display:flex;align-items:center;justify-content:space-between}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .logo img{height:38px}
+  .logo-text{font-family:'Playfair Display',serif;font-size:20px;font-weight:800;color:var(--blue-dark);letter-spacing:-0.5px}
+  .logo-text span{color:var(--blue-mid)}
+  .nav-links{display:flex;align-items:center;gap:32px}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+  .nav-links a:hover{color:var(--blue)}
+  .nav-cta{display:flex;gap:12px;align-items:center}
+  .btn-ghost{background:none;border:1.5px solid var(--blue);color:var(--blue);padding:9px 20px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center}
+  .btn-ghost:hover{background:var(--blue);color:#fff}
+  .btn-primary{background:var(--blue);border:none;color:#fff;padding:10px 22px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center}
+  .btn-primary:hover{background:var(--blue-dark);transform:translateY(-1px);box-shadow:0 8px 20px rgba(26,75,189,0.3)}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;padding-top:68px}
+  .hero-video-wrap{position:absolute;inset:0;z-index:0}
+  .hero-video-wrap video{width:100%;height:100%;object-fit:cover}
+  .hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(0) 0%,rgba(0) 50%,rgba(37,99,235,0) 100%)}
+  .hero-content{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;padding:6px 16px;border-radius:100px;font-size:13px;font-weight:500;margin-bottom:28px;backdrop-filter:blur(10px)}
+  .hero-badge .dot{width:6px;height:6px;background:#4ade80;border-radius:50%;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(42px,5vw,70px);font-weight:900;color:#fff;line-height:1.08;letter-spacing:-1.5px;margin-bottom:20px}
+  .hero h1 em{font-style:normal;color:#93c5fd}
+  .hero p{color:rgba(255,255,255,0.8);font-size:18px;font-weight:300;line-height:1.7;margin-bottom:36px;max-width:460px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .btn-white{background:#fff;color:var(--blue-dark);border:none;padding:14px 30px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+  .btn-white:hover{background:var(--blue-pale);transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,0.2)}
+  .btn-outline-white{background:none;border:2px solid rgba(255,255,255,0.6);color:#fff;padding:14px 30px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+  .btn-outline-white:hover{border-color:#fff;background:rgba(255,255,255,0.1)}
+  .hero-right{display:flex;flex-direction:column;gap:16px}
+  .stat-card{background:rgba(255,255,255,0.12);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.2);border-radius:16px;padding:22px 26px;animation:slideIn .6s ease both}
+  @keyframes slideIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+  .stat-card:nth-child(2){animation-delay:.1s}.stat-card:nth-child(3){animation-delay:.2s}.stat-card:nth-child(4){animation-delay:.3s}
+  .stat-num{font-family:'Playfair Display',serif;font-size:32px;font-weight:900;color:#fff;letter-spacing:-1px}
+  .stat-num span{color:#93c5fd}
+  .stat-label{color:rgba(255,255,255,0.7);font-size:13px;margin-top:2px}
+
+  /* SEARCH */
+  .search-section{background:var(--white);padding:60px 40px;max-width:1200px;margin:-40px auto 0;position:relative;z-index:10;border-radius:24px;box-shadow:0 20px 60px rgba(26,75,189,0.15)}
+  .search-section h2{font-family:'Playfair Display',serif;font-size:28px;font-weight:800;color:var(--blue-dark);margin-bottom:20px}
+  .search-bar{display:flex;background:var(--off-white);border:2px solid var(--border);border-radius:12px;overflow:hidden;transition:border-color .2s}
+  .search-bar:focus-within{border-color:var(--blue-mid)}
+  .search-bar input{flex:1;background:none;border:none;padding:16px 22px;font-size:15px;font-family:'DM Sans',sans-serif;color:var(--text);outline:none}
+  .search-bar input::placeholder{color:var(--muted)}
+  .search-bar button{background:var(--blue);border:none;padding:14px 28px;margin:5px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;color:#fff;cursor:pointer;transition:all .2s;white-space:nowrap}
+  .search-bar button:hover{background:var(--blue-dark)}
+  .popular-tags{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .popular-tags span{color:var(--muted);font-size:13px}
+  .tag{background:var(--blue-pale);border:1px solid var(--border);color:var(--blue);padding:5px 14px;border-radius:100px;font-size:13px;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block}
+  .tag:hover{background:var(--blue);color:#fff}
+
+  /* CATEGORIES */
+  .section{padding:80px 40px;max-width:1200px;margin:0 auto}
+  .section-header{text-align:center;margin-bottom:52px}
+  .section-header h2{font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,46px);font-weight:800;color:var(--blue-dark);letter-spacing:-1px;margin-bottom:10px}
+  .section-header p{color:var(--muted);font-size:17px}
+  .cats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+  .cat-card{background:var(--white);border:2px solid var(--border);border-radius:16px;padding:28px 16px;text-align:center;cursor:pointer;transition:all .25s;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:12px}
+  .cat-card:hover{border-color:var(--blue-mid);transform:translateY(-4px);box-shadow:var(--shadow)}
+  .cat-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;background:var(--blue-pale)}
+  .cat-card h3{font-size:13px;font-weight:700;color:var(--blue-dark)}
+  .cat-card p{font-size:12px;color:var(--muted)}
+
+  /* FREELANCERS */
+  .freelancers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+  .freelancer-card{background:var(--white);border:2px solid var(--border);border-radius:16px;padding:24px;transition:all .25s;cursor:pointer;position:relative;overflow:hidden}
+  .freelancer-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--blue),var(--blue-light));opacity:0;transition:opacity .25s}
+  .freelancer-card:hover{border-color:var(--blue-mid);transform:translateY(-4px);box-shadow:var(--shadow)}
+  .freelancer-card:hover::before{opacity:1}
+  .freelancer-header{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+  .avatar{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;font-family:'Playfair Display',serif;flex-shrink:0;background:var(--blue-pale);color:var(--blue)}
+  .freelancer-info h3{font-weight:700;font-size:15px;color:var(--blue-dark)}
+  .freelancer-info p{font-size:13px;color:var(--muted)}
+  .online-badge{width:10px;height:10px;background:#4ade80;border-radius:50%;border:2px solid var(--white);position:absolute;bottom:2px;right:2px}
+  .avatar-wrap{position:relative}
+  .skills-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .skill-chip{background:var(--blue-pale);color:var(--blue);border:1px solid var(--border);padding:3px 10px;border-radius:100px;font-size:12px;font-weight:500}
+  .freelancer-footer{display:flex;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid var(--border)}
+  .rating{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--muted)}
+  .stars{color:#f59e0b;font-size:12px}
+  .price{font-family:'Playfair Display',serif;font-size:16px;font-weight:800;color:var(--blue-dark)}
+  .price span{font-size:11px;font-weight:400;color:var(--muted);font-family:'DM Sans',sans-serif}
+  .filter-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+  .filter-tab{background:var(--white);border:1.5px solid var(--border);color:var(--muted);padding:8px 18px;border-radius:100px;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+  .filter-tab:hover,.filter-tab.active{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+
+  /* GIGS */
+  .gigs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+  .gig-card{background:var(--white);border:2px solid var(--border);border-radius:16px;overflow:hidden;transition:all .25s;cursor:pointer}
+  .gig-card:hover{transform:translateY(-5px);box-shadow:0 24px 60px rgba(26,75,189,0.15);border-color:var(--blue-mid)}
+  .gig-thumb{height:180px;display:flex;align-items:center;justify-content:center;font-size:48px;position:relative;background:var(--blue-pale)}
+  .gig-badge{position:absolute;top:12px;left:12px;background:var(--blue-dark);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:100px}
+  .gig-body{padding:18px}
+  .gig-seller{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .mini-avatar{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:var(--blue-pale);color:var(--blue)}
+  .gig-seller span{font-size:13px;color:var(--muted)}
+  .gig-title{font-weight:700;font-size:14px;line-height:1.4;margin-bottom:14px;color:var(--blue-dark)}
+  .gig-footer{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border)}
+  .gig-rating{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:4px}
+  .gig-price{font-family:'Playfair Display',serif;font-size:17px;font-weight:900;color:var(--blue-dark)}
+  .from-label{font-size:10px;font-weight:400;color:var(--muted);font-family:'DM Sans',sans-serif}
+
+  /* HOW IT WORKS */
+  .steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+  .step-card{text-align:center;padding:40px 24px;background:var(--blue-pale);border:2px solid var(--border);border-radius:20px;transition:all .25s}
+  .step-card:hover{border-color:var(--blue-mid);transform:translateY(-4px);box-shadow:var(--shadow)}
+  .step-num{font-family:'Playfair Display',serif;font-size:60px;font-weight:900;color:rgba(26,75,189,0.12);line-height:1;margin-bottom:12px}
+  .step-icon-wrap{width:60px;height:60px;background:var(--blue);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 18px}
+  .step-card h3{font-family:'Playfair Display',serif;font-size:18px;font-weight:800;color:var(--blue-dark);margin-bottom:8px}
+  .step-card p{font-size:14px;color:var(--muted);line-height:1.6}
+
+  /* CTA */
+  .cta-section{background:linear-gradient(135deg,var(--blue-dark),var(--blue-mid));padding:100px 40px;text-align:center;position:relative;overflow:hidden}
+  .cta-section::before{content:'';position:absolute;top:-50%;left:-20%;width:600px;height:600px;background:radial-gradient(circle,rgba(255,255,255,0.08),transparent 70%);border-radius:50%}
+  .cta-section h2{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,52px);font-weight:900;color:#fff;letter-spacing:-1.5px;margin-bottom:16px;position:relative}
+  .cta-section p{color:rgba(255,255,255,0.8);font-size:18px;margin-bottom:40px;max-width:500px;margin-left:auto;margin-right:auto;position:relative}
+  .cta-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative}
+
+  /* TRUST */
+  .trust-section{padding:60px 40px;text-align:center;background:var(--off-white)}
+  .trust-section p{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:2px;margin-bottom:28px}
+  .trust-logos{display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap}
+  .trust-logo{font-family:'Playfair Display',serif;font-weight:800;font-size:18px;color:rgba(15,45,122,0.2);cursor:default;transition:color .2s}
+  .trust-logo:hover{color:var(--blue)}
+
+  /* FOOTER */
+  footer{background:var(--blue-dark);color:#fff;padding:60px 40px 32px}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;max-width:1200px;margin:0 auto 48px}
+  .footer-brand .logo-text{color:#fff}
+  .footer-brand p{color:rgba(255,255,255,0.6);font-size:14px;line-height:1.7;margin-top:14px;max-width:280px}
+  .footer-col h4{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,0.4);margin-bottom:14px}
+  .footer-col a{display:block;color:rgba(255,255,255,0.7);text-decoration:none;font-size:14px;margin-bottom:10px;transition:color .2s}
+  .footer-col a:hover{color:#fff}
+  .footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:28px;border-top:1px solid rgba(255,255,255,0.1);max-width:1200px;margin:0 auto}
+  .footer-bottom p{font-size:13px;color:rgba(255,255,255,0.4)}
+  .social-links{display:flex;gap:10px}
+  .social-btn{width:36px;height:36px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:8px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.6);cursor:pointer;transition:all .2s;font-size:13px}
+  .social-btn:hover{background:var(--blue-mid);color:#fff}
+
+  /* ANIMATIONS */
+  .fade-in{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+  .fade-in.visible{opacity:1;transform:translateY(0)}
+
+  @media(max-width:900px){
+    .hero-content{grid-template-columns:1fr;gap:40px}
+    .hero-right{display:none}
+    .footer-grid{grid-template-columns:1fr 1fr}
+    nav{padding:0 20px}
+    .nav-links{display:none}
+  }
+  @media(max-width:600px){
+    .section,.cta-section,.trust-section{padding:60px 20px}
+    .search-section{margin:0;border-radius:0}
+    .footer-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo">
+    <svg width="38" height="38" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="100" height="100" rx="20" fill="#1a4bbd"/>
+      <text x="12" y="62" font-family="serif" font-size="52" font-weight="900" fill="white">FF</text>
+      <path d="M20 75 Q50 55 80 30" stroke="#93c5fd" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <polygon points="80,18 90,35 72,30" fill="#93c5fd"/>
+    </svg>
+    <span class="logo-text">Financial <span>Freedom</span></span>
+  </a>
+  <div class="nav-links">
+    <a href="#categories">Categories</a>
+    <a href="#freelancers">Talent</a>
+    <a href="#gigs">Services</a>
+    <a href="#how">How It Works</a>
+  </div>
+  <div class="nav-cta">
+    <a href="signin.html" class="btn-ghost">Sign In</a>
+    <a href="signin.html" class="btn-primary">Get Started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-video-wrap">
+    <video autoplay muted loop playsinline>
+      <source src="Desktop Header new version.webm" type="video/webm">
+      <source src="Desktop Header new version.webm" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-left" style="animation:fadeUp .7s ease both">
+      <h1>Unlock Your <em>Financial</em><br>Freedom Today.</h1>
+      <p>Connect with designers, event volunteer, developers, writers & marketers. Fast, affordable, and built for results.</p>
+      <div class="hero-actions">
+        <a href="find-talent.html" class="btn-white">🔍 Find Talent</a>
+        <a href="become-freelancer.html" class="btn-outline-white">💼 Become a Freelancer →</a>
+      </div> 
+  </div>
+</section>
+
+<!-- SEARCH -->
+<div style="background:var(--off-white);padding:40px">
+  <div class="search-section">
+    <h2>What are you looking for?</h2>
+    <div class="search-bar">
+      <input type="text" placeholder="Try 'React developer' or 'brand identity designer'…" id="searchInput"/>
+      <button onclick="handleSearch()">Search Talent</button>
+    </div>
+    <div class="popular-tags">
+      <span>Popular:</span>
+      <a class="tag" href="find-talent.html?cat=design">UI/UX Design</a>
+      <a class="tag" href="find-talent.html?cat=dev">Web Development</a>
+      <a class="tag" href="find-talent.html?cat=logo">Logo Design</a>
+      <a class="tag" href="find-talent.html?cat=seo">SEO</a>
+      <a class="tag" href="find-talent.html?cat=video">Video Editing</a>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES in section to work  -->
+<div style="background:var(--white)">
+<section class="section" id="categories">
+  <div class="section-header fade-in">
+    <h2>Explore Categories</h2>
+    <p>Find experts across every creative and technical field.</p>
+  </div>
+  <div class="cats-grid fade-in">
+    <a class="cat-card" href="find-talent.html?cat=design"><div class="cat-icon">🎨</div><h3>Graphic Design</h3><p>3,200+ services</p></a>
+    <a class="cat-card" href="find-talent.html?cat=dev"><div class="cat-icon">💻</div><h3>Web Dev</h3><p>4,800+ services</p></a>
+    <a class="cat-card" href="find-talent.html?cat=writing"><div class="cat-icon">✍️</div><h3>Content Writing</h3><p>2,100+ services</p></a>
+    <a class="cat-card" href="find-talent.html?cat=mobile"><div class="cat-icon">📱</div><h3>Mobile Apps</h3><p>1,900+ services</p></a>
+    <a class="cat-card" href="find-talent.html?cat=marketing"><div class="cat-icon">📊</div><h3>Digital Marketing</h3><p>3,500+ services</p></a>
+    <a class="cat-card" href="find-talent.html?cat=video"><div class="cat-icon">🎬</div><h3>Video & Animation</h3><p>1,600+ services</p></a>
+    <a class="cat-card" href="find-talent.html?cat=ai"><div class="cat-icon">🤖</div><h3>AI Services</h3><p>980+ services</p></a>
+    <a class="cat-card" href="find-talent.html?cat=audio"><div class="cat-icon">🎵</div><h3>Music & Audio</h3><p>1,200+ services</p></a>
+  </div>
+</section>
+</div>
+
+<!-- TOP FREELANCERS -->
+<div style="background:var(--off-white)">
+<section class="section" id="freelancers">
+  <div class="section-header fade-in">
+    <h2>Top-Rated Talent</h2>
+    <p>Work with the best freelancers, vetted by our team.</p>
+  </div>
+  <div class="filter-tabs fade-in">
+    <button class="filter-tab active" onclick="filterTab(this)">All</button>
+    <button class="filter-tab" onclick="filterTab(this)">Design</button>
+    <button class="filter-tab" onclick="filterTab(this)">Development</button>
+    <button class="filter-tab" onclick="filterTab(this)">Marketing</button>
+    <button class="filter-tab" onclick="filterTab(this)">Writing</button>
+  </div>
+  <div class="freelancers-grid fade-in">
+    <div class="freelancer-card" onclick="window.location='talent/alex-johnson.html'">
+      <div class="freelancer-header">
+        <div class="avatar-wrap">
+          <div class="avatar">AJ</div>
+          <span class="online-badge"></span>
+        </div>
+        <div class="freelancer-info"><h3>alex jhonson</h3><p>Senior UI/UX Designer</p></div>
+      </div>
+      <div class="skills-wrap">
+        <span class="skill-chip">Figma</span>
+        <span class="skill-chip">Prototyping</span>
+        <span class="skill-chip">Branding</span>
+      </div>
+      <div class="freelancer-footer">
+        <div class="rating"><span class="stars">★★★★★</span> 4.9 (218)</div>
+        <div class="price">₹7,100<span>/hr</span></div>
+      </div>
+    </div>
+    <div class="freelancer-card" onclick="window.location='talent/sophia-martinez.html'">
+      <div class="freelancer-header">
+        <div class="avatar-wrap">
+          <div class="avatar" style="background:#eff6ff;color:#2563eb">SM</div>
+          <span class="online-badge"></span>
+        </div>
+        <div class="freelancer-info"><h3>Sophia Martinez</h3><p>Full-Stack Developer</p></div>
+      </div>
+      <div class="skills-wrap">
+        <span class="skill-chip">React</span>
+        <span class="skill-chip">Node.js</span>
+        <span class="skill-chip">TypeScript</span>
+      </div>
+      <div class="freelancer-footer">
+        <div class="rating"><span class="stars">★★★★★</span> 5.0 (94)</div>
+        <div class="price">₹9,200<span>/hr</span></div>
+      </div>
+    </div>
+    <div class="freelancer-card" onclick="window.location='talent/rahul-kumar.html'">
+      <div class="freelancer-header">
+        <div class="avatar-wrap">
+          <div class="avatar" style="background:#fef3c7;color:#d97706">RK</div>
+        </div>
+        <div class="freelancer-info"><h3>Rahul kumar</h3><p>Motion Designer</p></div>
+      </div>
+      <div class="skills-wrap">
+        <span class="skill-chip">After Effects</span>
+        <span class="skill-chip">3D Animation</span>
+        <span class="skill-chip">Cinema 4D</span>
+      </div>
+      <div class="freelancer-footer">
+        <div class="rating"><span class="stars">★★★★★</span> 4.8 (167)</div>
+        <div class="price">₹5,900<span>/hr</span></div>
+      </div>
+    </div>
+    <div class="freelancer-card" onclick="window.location='talent/emma-liu.html'">
+      <div class="freelancer-header">
+        <div class="avatar-wrap">
+          <div class="avatar" style="background:#f0fdf4;color:#16a34a">EL</div>
+          <span class="online-badge"></span>
+        </div>
+        <div class="freelancer-info"><h3>Emma Liu</h3><p>SEO & Content Strategist</p></div>
+      </div>
+      <div class="skills-wrap">
+        <span class="skill-chip">SEO</span>
+        <span class="skill-chip">Content</span>
+        <span class="skill-chip">Analytics</span>
+      </div>
+      <div class="freelancer-footer">
+        <div class="rating"><span class="stars">★★★★★</span> 4.9 (312)</div>
+        <div class="price">₹5,000<span>/hr</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- FEATURED GIGS ka alignment -->
+<div style="background:var(--white)">
+<section class="section" id="gigs">
+  <div class="section-header fade-in">
+    <h2>Featured Services</h2>
+    <p>Hand-picked gigs from our top-performing freelancers.</p>
+  </div>
+  <div class="gigs-grid fade-in">
+    <div class="gig-card">
+      <div class="gig-thumb" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe)">🎨<span class="gig-badge">⚡ Best Seller</span></div>
+      <div class="gig-body">
+        <div class="gig-seller"><div class="mini-avatar">A</div><span>by alex jhonson</span></div>
+        <div class="gig-title">I will design a stunning brand identity and logo system for your startup</div>
+        <div class="gig-footer">
+          <div class="gig-rating"><span style="color:#f59e0b">★</span> 4.9 (218)</div>
+          <div class="gig-price"><span class="from-label">From </span>₹12,400</div>
+        </div>
+      </div>
+    </div>
+    <div class="gig-card">
+      <div class="gig-thumb" style="background:linear-gradient(135deg,#eff6ff,#dbeafe)">💻<span class="gig-badge">🏆 Top Rated</span></div>
+      <div class="gig-body">
+        <div class="gig-seller"><div class="mini-avatar" style="background:#dbeafe;color:#1d4ed8">S</div><span>by sophia_dev</span></div>
+        <div class="gig-title">I will build a blazing fast React web app with modern UI components</div>
+        <div class="gig-footer">
+          <div class="gig-rating"><span style="color:#f59e0b">★</span> 5.0 (94)</div>
+          <div class="gig-price"><span class="from-label">From </span>₹24,900</div>
+        </div>
+      </div>
+    </div>
+    <div class="gig-card"> 
+      <div class="gig-thumb" style="background:linear-gradient(135deg,#fef3c7,#fde68a)">🎬<span class="gig-badge">🔥 Trending</span></div>
+      <div class="gig-body">
+        <div class="gig-seller"><div class="mini-avatar" style="background:#fef3c7;color:#d97706">R</div><span>by rahul_motion</span></div>
+        <div class="gig-title">I will create a cinematic brand animation or explainer video in After Effects</div>
+        <div class="gig-footer">
+          <div class="gig-rating"><span style="color:#f59e0b">★</span> 4.8 (167)</div>
+          <div class="gig-price"><span class="from-label">From </span>₹16,600</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- HOW IT WORKS -->
+<div style="background:var(--off-white)">
+<section class="section" id="how">
+  <div class="section-header fade-in">
+    <h2>How Financial Freedom Works</h2>
+    <p>Hire great people in minutes, not weeks.</p>
+  </div>
+  <div class="steps-grid fade-in">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <div class="step-icon-wrap">🔍</div>
+      <h3>Post or Browse</h3>
+      <p>Search thousands of services or post your project and let talent come to you.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-icon-wrap">💬</div>
+      <h3>Connect & Chat</h3>
+      <p>Message freelancers, review portfolios, and agree on scope and price.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-icon-wrap">🚀</div>
+      <h3>Collaborate</h3>
+      <p>Work together with milestones, real-time updates, and secure payments.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">04</div>
+      <div class="step-icon-wrap">✅</div>
+      <h3>Pay Securely</h3>
+      <p>Release payment only when you're 100% happy with the deliverables.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- TRUST -->
+<div class="trust-section">
+  <p>Trusted by teams at</p>
+  <div class="trust-logos">
+    <span class="trust-logo">Infosys</span>
+    <span class="trust-logo">Wipro</span>
+    <span class="trust-logo">TCS</span>
+    <span class="trust-logo">Razorpay</span>
+    <span class="trust-logo">Zepto</span>
+    <span class="trust-logo">CRED</span>
+  </div>
+</div>
+
+<!-- read to start banner-->
+<div class="cta-section">
+  <h2>Ready to bring your<br>project to life?</h2>
+  <p>Join businesses and entrepreneurs who trust Financial Freedom for their creative needs.</p>
+  <div class="cta-buttons">
+    <a href="find-talent.html" class="btn-white">Find Talent Now</a>
+    <a href="become-freelancer.html" class="btn-outline-white">Become a Freelancer →</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-text" style="font-family:'Playfair Display',serif;font-size:20px;font-weight:800">Financial <span style="color:#93c5fd">Freedom</span></div>
+      <p>India's leading platform for connecting businesses with creative freelance talent, globally.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <a href="find-talent.html">Browse Services</a>
+      
+      <a href="become-freelancer.html">Become a Seller</a>
+      <a href="#">Enterprise</a>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <a href="find-talent.html?cat=design">Design</a>
+      <a href="find-talent.html?cat=dev">Development</a>
+      <a href="find-talent.html?cat=marketing">Marketing</a>
+      <a href="find-talent.html?cat=writing">Writing</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About Us</a>
+      <a href="#">Careers</a>
+      <a href="#">Blog</a>
+      <a href="#">Support</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Financial Freedom. All rights reserved.</p>
+    <div class="social-links">
+      <div class="social-btn">𝕏</div>
+      <div class="social-btn">in</div>
+      <div class="social-btn">▲</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const observer=new IntersectionObserver((entries)=>{entries.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible')})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+  document.querySelectorAll('.cats-grid,.freelancers-grid,.gigs-grid,.steps-grid').forEach(grid=>{[...grid.children].forEach((c,i)=>c.style.transitionDelay=`${i*.07}s`)});
+  function filterTab(el){document.querySelectorAll('.filter-tab').forEach(t=>t.classList.remove('active'));el.classList.add('active')}
+  function handleSearch(){const q=document.getElementById('searchInput').value.trim();if(q)window.location=`find-talent.html?q=${encodeURIComponent(q)}`}
+  document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')handleSearch()});
+  window.addEventListener('scroll',()=>{document.querySelector('nav').style.boxShadow=window.scrollY>40?'0 4px 20px rgba(26,75,189,0.12)':'none'});
+</script>
+</body>
+</html>

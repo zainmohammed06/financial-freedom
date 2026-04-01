@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alex Johnson – Financial Freedom</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  :root{--blue:#1a4bbd;--blue-dark:#0f2d7a;--blue-mid:#2563eb;--blue-pale:#eff6ff;--white:#fff;--off-white:#f8faff;--text:#0f172a;--muted:#64748b;--border:#dbeafe}
+  body{font-family:'DM Sans',sans-serif;background:var(--off-white);color:var(--text)}
+  nav{background:var(--white);border-bottom:1px solid var(--border);padding:0 40px;height:68px;display:flex;align-items:center;justify-content:space-between}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .logo-text{font-family:'Playfair Display',serif;font-size:20px;font-weight:800;color:var(--blue-dark)}
+  .logo-text span{color:var(--blue-mid)}
+  .btn-primary{background:var(--blue);border:none;color:#fff;padding:10px 20px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;text-decoration:none}
+  .btn-primary:hover{background:var(--blue-dark)}
+  .layout{max-width:1100px;margin:0 auto;padding:40px 40px;display:grid;grid-template-columns:1fr 320px;gap:32px}
+  .profile-header{background:var(--white);border:2px solid var(--border);border-radius:20px;padding:32px;display:flex;gap:24px;align-items:flex-start;margin-bottom:24px}
+  .big-avatar{width:90px;height:90px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:32px;font-weight:900;flex-shrink:0}
+  .profile-header h1{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--blue-dark);margin-bottom:4px}
+  .profile-header .role{font-size:16px;color:var(--muted);margin-bottom:12px}
+  .meta{display:flex;gap:16px;flex-wrap:wrap}
+  .meta span{font-size:13px;color:var(--muted)}
+  .meta strong{color:var(--text)}
+  .section-box{background:var(--white);border:2px solid var(--border);border-radius:16px;padding:24px;margin-bottom:20px}
+  .section-box h2{font-family:'Playfair Display',serif;font-size:18px;font-weight:800;color:var(--blue-dark);margin-bottom:14px}
+  .section-box p{font-size:15px;color:var(--muted);line-height:1.7}
+  .skills-grid{display:flex;flex-wrap:wrap;gap:8px}
+  .skill{background:var(--blue-pale);color:var(--blue);border:1px solid var(--border);padding:6px 14px;border-radius:100px;font-size:13px;font-weight:600}
+  .review{padding:16px 0;border-bottom:1px solid var(--border)}
+  .review:last-child{border-bottom:none}
+  .review-header{display:flex;justify-content:space-between;margin-bottom:6px}
+  .review-author{font-weight:700;font-size:14px;color:var(--blue-dark)}
+  .stars{color:#f59e0b;font-size:13px}
+  .review p{font-size:14px;color:var(--muted);line-height:1.6}
+  /* SIDEBAR */
+  .sidebar-card{background:var(--white);border:2px solid var(--border);border-radius:16px;padding:24px;margin-bottom:20px;position:sticky;top:20px}
+  .price-big{font-family:'Playfair Display',serif;font-size:34px;font-weight:900;color:var(--blue-dark)}
+  .price-big span{font-size:16px;font-weight:400;color:var(--muted);font-family:'DM Sans',sans-serif}
+  .btn-book{width:100%;background:var(--blue);border:none;color:#fff;padding:14px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:all .2s;margin-bottom:12px}
+  .btn-book:hover{background:var(--blue-dark)}
+  .btn-msg{width:100%;background:none;border:2px solid var(--border);color:var(--blue);padding:12px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:all .2s}
+  .btn-msg:hover{border-color:var(--blue)}
+  .info-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
+  .info-row:last-child{border-bottom:none}
+  .info-row .key{color:var(--muted)}
+  .info-row .val{font-weight:600;color:var(--text)}
+  @media(max-width:800px){.layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="logo">
+    <svg width="34" height="34" viewBox="0 0 100 100" fill="none"><rect width="100" height="100" rx="20" fill="#1a4bbd"/><text x="12" y="62" font-family="serif" font-size="52" font-weight="900" fill="white">FF</text><path d="M20 75 Q50 55 80 30" stroke="#93c5fd" stroke-width="5" fill="none" stroke-linecap="round"/><polygon points="80,18 90,35 72,30" fill="#93c5fd"/></svg>
+    <span class="logo-text">Financial <span>Freedom</span></span>
+  </a>
+  <a href="../signin.html" class="btn-primary">Sign In</a>
+</nav>
+
+<div style="max-width:1100px;margin:0 auto;padding:24px 40px 0">
+  <a href="../find-talent.html" style="color:var(--blue);font-size:14px;text-decoration:none">← Back to Talent</a>
+</div>
+
+<div class="layout">
+  <div>
+    <div class="profile-header">
+      <div class="big-avatar">AJ</div>
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;gap:10px">
+          <h1>Alex Johnson</h1>
+          <span style="width:10px;height:10px;background:#4ade80;border-radius:50%;display:inline-block"></span>
+          <span style="font-size:12px;color:#4ade80;font-weight:600">Online</span>
+        </div>
+        <div class="role">Senior UI/UX Designer</div>
+        <div class="meta">
+          <span>⭐ <strong>4.9</strong> (218 reviews)</span>
+          <span>📍 <strong>Bengaluru, India</strong></span>
+          <span>✅ <strong>120+ projects</strong> completed</span>
+          <span>🕐 Responds in <strong>under 1 hour</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-box">
+      <h2>About Me</h2>
+      <p>I'm a Senior UI/UX Designer with 8+ years of experience crafting beautiful, user-centered digital products for startups and Fortune 500 companies alike. My work spans SaaS dashboards, consumer apps, e-commerce platforms, and brand identity systems.</p>
+      <p style="margin-top:12px">I specialise in Figma-based design systems, interactive prototyping, and translating complex business requirements into clean, intuitive interfaces. I've worked with clients across India, the US, and Europe, delivering projects that consistently exceed expectations on time and budget.</p>
+    </div>
+
+    <div class="section-box">
+      <h2>Skills & Expertise</h2>
+      <div class="skills-grid">
+        <span class="skill">Figma</span><span class="skill">Prototyping</span><span class="skill">Branding</span>
+        <span class="skill">Design Systems</span><span class="skill">User Research</span><span class="skill">Wireframing</span>
+        <span class="skill">Adobe XD</span><span class="skill">Illustrator</span><span class="skill">Mobile UX</span>
+        <span class="skill">Web Design</span>
+      </div>
+    </div>
+
+    <div class="section-box">
+      <h2>Client Reviews</h2>
+      <div class="review">
+        <div class="review-header"><span class="review-author">Vikram S. – Product Manager</span><span class="stars">★★★★★</span></div>
+        <p>Alex redesigned our entire dashboard and the results were phenomenal. Users loved the new interface — our NPS jumped 22 points. Highly recommended!</p>
+      </div>
+      <div class="review">
+        <div class="review-header"><span class="review-author">Sarah T. – Startup Founder</span><span class="stars">★★★★★</span></div>
+        <p>Incredible attention to detail and incredibly fast turnaround. Alex delivered a complete brand system with Figma components in under a week. Will hire again.</p>
+      </div>
+      <div class="review">
+        <div class="review-header"><span class="review-author">Rajan M. – CTO</span><span class="stars">★★★★★</span></div>
+        <p>We've worked with many designers. Alex is in a class of his own — structured, communicative, and the work quality is world class.</p>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="sidebar-card">
+      <div class="price-big">₹7,100<span>/hr</span></div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:20px;margin-top:4px">Starting at ₹12,400/project</div>
+      <button class="btn-book" onclick="window.location='../signin.html'">Hire Alex</button>
+      <button class="btn-msg" onclick="window.location='../signin.html'">Send Message</button>
+      <div style="margin-top:20px">
+        <div class="info-row"><span class="key">Response Time</span><span class="val">Under 1 hour</span></div>
+        <div class="info-row"><span class="key">Projects Done</span><span class="val">120+</span></div>
+        <div class="info-row"><span class="key">On Time Rate</span><span class="val">99%</span></div>
+        <div class="info-row"><span class="key">Languages</span><span class="val">English, Hindi</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

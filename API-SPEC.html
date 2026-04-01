@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Backend API Spec – Financial Freedom</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  :root{--blue:#1a4bbd;--blue-dark:#0f2d7a;--blue-mid:#2563eb;--blue-pale:#eff6ff;--white:#fff;--off-white:#f8faff;--text:#0f172a;--muted:#64748b;--border:#dbeafe;--green:#166534;--green-bg:#f0fdf4;--red:#dc2626;--red-bg:#fef2f2;--yellow:#92400e;--yellow-bg:#fffbeb}
+  body{font-family:'DM Sans',sans-serif;background:var(--off-white);color:var(--text);line-height:1.6}
+  .topbar{background:var(--blue-dark);color:#fff;padding:20px 40px;display:flex;align-items:center;gap:16px}
+  .topbar h1{font-family:'Playfair Display',serif;font-size:22px;font-weight:800}
+  .topbar span{background:rgba(255,255,255,0.15);padding:4px 12px;border-radius:100px;font-size:13px;font-weight:600}
+  .container{max-width:900px;margin:0 auto;padding:40px}
+  .intro{background:var(--white);border:2px solid var(--border);border-radius:16px;padding:28px;margin-bottom:32px}
+  .intro h2{font-family:'Playfair Display',serif;font-size:20px;color:var(--blue-dark);margin-bottom:10px}
+  .intro p{color:var(--muted);font-size:15px;line-height:1.7}
+  .base-url{background:var(--off-white);border:1px solid var(--border);border-radius:8px;padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--blue-dark);margin-top:12px}
+  h2.section{font-family:'Playfair Display',serif;font-size:22px;color:var(--blue-dark);margin:32px 0 16px;padding-bottom:8px;border-bottom:2px solid var(--border)}
+  .endpoint{background:var(--white);border:2px solid var(--border);border-radius:14px;padding:24px;margin-bottom:18px}
+  .endpoint-header{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+  .method{padding:5px 12px;border-radius:8px;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;flex-shrink:0}
+  .GET{background:#dbeafe;color:#1d4ed8}
+  .POST{background:#f0fdf4;color:#166534}
+  .PATCH{background:#fffbeb;color:#92400e}
+  .DELETE{background:#fef2f2;color:#dc2626}
+  .path{font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--blue-dark);font-weight:600}
+  .desc{color:var(--muted);font-size:14px;margin-bottom:14px}
+  .data-block{background:var(--off-white);border:1px solid var(--border);border-radius:8px;padding:14px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#334155;line-height:1.8;overflow-x:auto}
+  .data-label{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;margin-top:14px}
+  .data-label:first-child{margin-top:0}
+  .flow{background:var(--blue-pale);border:2px solid var(--border);border-radius:14px;padding:24px;margin-bottom:32px}
+  .flow h3{font-family:'Playfair Display',serif;font-size:18px;color:var(--blue-dark);margin-bottom:14px}
+  .flow-step{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+  .flow-num{width:28px;height:28px;background:var(--blue);border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0}
+  .flow-step p{font-size:14px;color:var(--text);margin-top:4px}
+  .flow-step code{background:rgba(26,75,189,0.1);color:var(--blue-dark);padding:2px 6px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:12px}
+  .storage-box{background:var(--yellow-bg);border:2px solid #fde68a;border-radius:12px;padding:18px 22px;margin-bottom:18px;font-size:14px;color:var(--yellow)}
+  .storage-box strong{display:block;margin-bottom:4px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <h1>Financial Freedom – Backend API Spec</h1>
+  <span>Node.js / Express</span>
+</div>
+<div class="container">
+
+  <div class="intro">
+    <h2>Overview</h2>
+    <p>All endpoints are REST-based, JSON in/out. Security is handled with username stored in localStorage on the client. The frontend sends <code>username</code> in the request body or as a query param to identify the caller.</p>
+    <div class="base-url">Base URL: http://localhost:3000/api</div>
+    <div style="margin-top:12px;font-size:14px;color:var(--muted)">All responses follow the shape: <code style="background:var(--off-white);padding:2px 6px;border-radius:4px;font-family:'JetBrains Mono',monospace">{ success: true|false, data: {...}|[...], message: "..." }</code></div>
+  </div>
+
+  <div class="storage-box">
+    <strong>⚠️ localStorage Fields (set on login/register)</strong>
+    <code>username</code> — unique identifier &nbsp;|&nbsp; <code>role</code> — "talent" or "hr" &nbsp;|&nbsp; <code>userId</code> — db ID &nbsp;|&nbsp; <code>name</code> — display name
+  </div>
+
+  <!-- CORE WORKFLOW -->
+  <div class="flow">
+    <h3>📋 Core Workflow</h3>
+    <div class="flow-step"><div class="flow-num">1</div><p>HR signs up/logs in → dashboard. HR posts a job via <code>POST /jobs</code>.</p></div>
+    <div class="flow-step"><div class="flow-num">2</div><p>Talent signs up/logs in → browses jobs via <code>GET /jobs</code>.</p></div>
+    <div class="flow-step"><div class="flow-num">3</div><p>Talent applies to a job via <code>POST /applications</code> with cover letter.</p></div>
+    <div class="flow-step"><div class="flow-num">4</div><p>HR views applications via <code>GET /applications?jobId=xxx</code>.</p></div>
+    <div class="flow-step"><div class="flow-num">5</div><p>HR hires an applicant via <code>PATCH /applications/:id</code> with <code>status: "hired"</code>.</p></div>
+  </div>
+
+  <!-- AUTH -->
+  <h2 class="section">🔐 Auth Endpoints</h2>
+
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method POST">POST</span>
+      <span class="path">/auth/register</span>
+    </div>
+    <p class="desc">Register a new user (talent or HR)</p>
+    <div class="data-label">Request Body</div>
+    <div class="data-block">{
+  "name": "Rahul Kumar",
+  "username": "rahul_motion",
+  "email": "rahul@email.com",
+  "password": "securepassword123",
+  "role": "talent"          // "talent" | "hr"
+}</div>
+    <div class="data-label">Response (success)</div>
+    <div class="data-block">{
+  "success": true,
+  "user": {
+    "id": "usr_abc123",
+    "name": "Rahul Kumar",
+    "username": "rahul_motion",
+    "email": "rahul@email.com",
+    "role": "talent"
+  }
+}</div>
+  </div>
+
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method POST">POST</span>
+      <span class="path">/auth/login</span>
+    </div>
+    <p class="desc">Login with username and password</p>
+    <div class="data-label">Request Body</div>
+    <div class="data-block">{
+  "username": "rahul_motion",
+  "password": "securepassword123",
+  "role": "talent"          // optional — validate role matches
+}</div>
+    <div class="data-label">Response (success)</div>
+    <div class="data-block">{
+  "success": true,
+  "user": {
+    "id": "usr_abc123",
+    "name": "Rahul Kumar",
+    "username": "rahul_motion",
+    "role": "talent"
+  }
+}</div>
+  </div>
+
+  <!-- JOBS -->
+  <h2 class="section">💼 Job Endpoints</h2>
+
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method GET">GET</span>
+      <span class="path">/jobs</span>
+    </div>
+    <p class="desc">Get all active jobs. Optional query params: <code>?category=Web+Development&q=react</code></p>
+    <div class="data-label">Response</div>
+    <div class="data-block">{
+  "success": true,
+  "data": [
+    {
+      "id": "job_xyz789",
+      "title": "Senior React Developer",
+      "category": "Web Development",
+      "budget": 80000,
+      "duration": "1 month",
+      "description": "We need a React dev...",
+      "hrUser": "company_hr1",
+      "hrName": "Neha Joshi",
+      "postedAt": "2026-02-20T10:00:00.000Z",
+      "status": "active",
+      "applicantCount": 4
+    }
+  ]
+}</div>
+  </div>
+
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method POST">POST</span>
+      <span class="path">/jobs</span>
+    </div>
+    <p class="desc">HR posts a new job</p>
+    <div class="data-label">Request Body</div>
+    <div class="data-block">{
+  "title": "Senior React Developer",
+  "category": "Web Development",
+  "budget": 80000,
+  "duration": "1 month",
+  "description": "We need a React dev with 4+ years experience...",
+  "hrUser": "company_hr1",       // from localStorage
+  "hrName": "Neha Joshi"         // from localStorage
+}</div>
+    <div class="data-label">Response</div>
+    <div class="data-block">{
+  "success": true,
+  "data": {
+    "id": "job_xyz789",
+    "title": "Senior React Developer",
+    ...
+    "postedAt": "2026-02-22T09:00:00.000Z",
+    "status": "active"
+  }
+}</div>
+  </div>
+
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method GET">GET</span>
+      <span class="path">/jobs/my</span>
+    </div>
+    <p class="desc">Get all jobs posted by the logged-in HR. Query: <code>?hrUser=company_hr1</code></p>
+    <div class="data-label">Response</div>
+    <div class="data-block">{
+  "success": true,
+  "data": [ /* same as GET /jobs but filtered to this HR */ ]
+}</div>
+  </div>
+
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method DELETE">DELETE</span>
+      <span class="path">/jobs/:id</span>
+    </div>
+    <p class="desc">HR deletes/closes a job</p>
+    <div class="data-label">Request Body</div>
+    <div class="data-block">{
+  "hrUser": "company_hr1"    // verify ownership
+}</div>
+    <div class="data-label">Response</div>
+    <div class="data-block">{
+  "success": true,
+  "message": "Job deleted successfully"
+}</div>
+  </div>
+
+  <!-- APPLICATIONS -->
+  <h2 class="section">📄 Application Endpoints</h2>
+
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method POST">POST</span>
+      <span class="path">/applications</span>
+    </div>
+    <p class="desc">Talent applies to a job</p>
+    <div class="data-label">Request Body</div>
+    <div class="data-block">{
+  "jobId": "job_xyz789",
+  "applicantUser": "rahul_motion",   // from localStorage
+  "applicantName": "Rahul Kumar",    // from localStorage
+  "coverLetter": "I'm a motion designer with 5 years...",
+  "rate": 5900                        // ₹ per hour the talent is asking
+}</div>
+    <div class="data-label">Response</div>
+    <div class="data-block">{
+  "success": true,
+  "data": {
+    "id": "app_def456",
+    "jobId": "job_xyz789",
+    "applicantUser": "rahul_motion",
+    "applicantName": "Rahul Kumar",
+    "coverLetter": "I'm a motion designer...",
+    "rate": 5900,
+    "status": "pending",            // "pending" | "hired" | "rejected"
+    "appliedAt": "2026-02-22T11:00:00.000Z"
+  }
+}</div>
+  </div>
+
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method GET">GET</span>
+      <span class="path">/applications</span>
+    </div>
+    <p class="desc">Get applications. HR uses <code>?jobId=xxx</code> to see applicants for their job. Talent uses <code>?applicantUser=rahul_motion</code> to see their own.</p>
+    <div class="data-label">Response</div>
+    <div class="data-block">{
+  "success": true,
+  "data": [
+    {
+      "id": "app_def456",
+      "jobId": "job_xyz789",
+      "jobTitle": "Senior React Developer",    // joined from jobs table
+      "applicantUser": "rahul_motion",
+      "applicantName": "Rahul Kumar",
+      "coverLetter": "I'm a motion designer...",
+      "rate": 5900,
+      "status": "pending",
+      "appliedAt": "2026-02-22T11:00:00.000Z"
+    }
+  ]
+}</div>
+  </div>
+
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method PATCH">PATCH</span>
+      <span class="path">/applications/:id</span>
+    </div>
+    <p class="desc">HR updates application status — hire or reject</p>
+    <div class="data-label">Request Body</div>
+    <div class="data-block">{
+  "status": "hired",          // "hired" | "rejected"
+  "hrUser": "company_hr1"    // verify the HR owns the job
+}</div>
+    <div class="data-label">Response</div>
+    <div class="data-block">{
+  "success": true,
+  "data": {
+    "id": "app_def456",
+    "status": "hired",
+    "updatedAt": "2026-02-22T12:00:00.000Z"
+  }
+}</div>
+    <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:12px;margin-top:12px;font-size:13px;color:#dc2626">
+      <strong>Business rule:</strong> Once one applicant is "hired" for a job, automatically set all other pending applications for that job to "rejected" and the job status to "closed".
+    </div>
+  </div>
+
+  <!-- TALENT PROFILES -->
+  <h2 class="section">👤 Talent Profile Endpoints</h2>
+
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method GET">GET</span>
+      <span class="path">/talent</span>
+    </div>
+    <p class="desc">List all talent profiles. Supports <code>?category=Design&q=figma</code></p>
+    <div class="data-label">Response</div>
+    <div class="data-block">{
+  "success": true,
+  "data": [
+    {
+      "id": "usr_abc123",
+      "name": "Alex Johnson",
+      "username": "alexjohnson",
+      "role": "talent",
+      "profileRole": "Senior UI/UX Designer",
+      "skills": ["Figma", "Prototyping", "Branding"],
+      "hourlyRate": 7100,
+      "rating": 4.9,
+      "reviewCount": 218,
+      "category": "Graphic Design",
+      "isOnline": true,
+      "bio": "8 years experience crafting beautiful digital products..."
+    }
+  ]
+}</div>
+  </div>
+
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method GET">GET</span>
+      <span class="path">/talent/:username</span>
+    </div>
+    <p class="desc">Get full profile of a single talent</p>
+    <div class="data-label">Response</div>
+    <div class="data-block">{
+  "success": true,
+  "data": {
+    "id": "usr_abc123",
+    "name": "Alex Johnson",
+    "username": "alexjohnson",
+    "profileRole": "Senior UI/UX Designer",
+    "skills": ["Figma", "Prototyping", "Branding", "Design Systems"],
+    "hourlyRate": 7100,
+    "rating": 4.9,
+    "reviewCount": 218,
+    "projectsCompleted": 120,
+    "responseTime": "Under 1 hour",
+    "onTimeRate": 99,
+    "languages": ["English", "Hindi"],
+    "bio": "8 years experience...",
+    "reviews": [
+      {
+        "author": "Vikram S.",
+        "rating": 5,
+        "text": "Alex redesigned our entire dashboard...",
+        "date": "2026-01-15"
+      }
+    ]
+  }
+}</div>
+  </div>
+
+  <!-- DASHBOARD STATS -->
+  <h2 class="section">📊 Dashboard Stats</h2>
+
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method GET">GET</span>
+      <span class="path">/dashboard/hr</span>
+    </div>
+    <p class="desc">HR dashboard stats. Query: <code>?hrUser=company_hr1</code></p>
+    <div class="data-label">Response</div>
+    <div class="data-block">{
+  "success": true,
+  "data": {
+    "activeJobs": 3,
+    "totalApplications": 14,
+    "hired": 2,
+    "avgTalentRating": 4.8
+  }
+}</div>
+  </div>
+
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method GET">GET</span>
+      <span class="path">/dashboard/talent</span>
+    </div>
+    <p class="desc">Talent dashboard stats. Query: <code>?applicantUser=rahul_motion</code></p>
+    <div class="data-label">Response</div>
+    <div class="data-block">{
+  "success": true,
+  "data": {
+    "availableJobs": 47,
+    "myApplications": 3,
+    "timesHired": 1,
+    "myRating": 4.9
+  }
+}</div>
+  </div>
+
+  <!-- DB SCHEMA -->
+  <h2 class="section">🗄️ Suggested DB Schema (SQL / MongoDB)</h2>
+  <div class="data-block" style="margin-bottom:18px">-- Users
+users: { id, name, username, email, password_hash, role, profile_role,
+         skills[], hourly_rate, bio, category, rating, review_count,
+         projects_completed, is_online, created_at }
+
+-- Jobs
+jobs: { id, title, category, budget, duration, description,
+        hr_user, hr_name, status (active|closed), posted_at }
+
+-- Applications
+applications: { id, job_id, applicant_user, applicant_name,
+                cover_letter, rate, status (pending|hired|rejected),
+                applied_at, updated_at }
+
+-- Reviews
+reviews: { id, talent_username, author, rating, text, date }</div>
+
+  <div style="background:#f0fdf4;border:2px solid #86efac;border-radius:12px;padding:20px;margin-top:8px">
+    <div style="font-weight:700;color:#166534;margin-bottom:8px">✅ Quick Setup Tips</div>
+    <div style="font-size:14px;color:#15803d;line-height:1.8">
+      • Use <strong>Express.js</strong> + <strong>MongoDB (Mongoose)</strong> or <strong>PostgreSQL (Prisma)</strong><br>
+      • All endpoints should validate that the caller owns the resource before mutating<br>
+      • Use <code>cors()</code> middleware so the frontend can call from file:// or localhost<br>
+      • Auto-reject other applicants when one is hired (single hire rule)<br>
+      • Use <code>express.json()</code> middleware to parse JSON bodies
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
